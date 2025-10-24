@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Profesores</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        h1 { color: #667eea; text-align: center; font-size: 2.5em; margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 25px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 2px solid #f0f0f0; }
+        th { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: 600; text-transform: uppercase; }
+        tr:hover { background-color: #f8f9ff; }
+        .btn { padding: 10px 20px; margin: 5px; text-decoration: none; border-radius: 25px; display: inline-block; font-weight: 600; transition: all 0.3s; }
+        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102,126,234,0.4); }
+        .btn-edit { background-color: #f093fb; color: white; }
+        .btn-edit:hover { background-color: #c471ed; transform: translateY(-2px); }
+        .btn-delete { background-color: #fa709a; color: white; }
+        .btn-delete:hover { background-color: #f857a6; transform: translateY(-2px); }
+        .alert { padding: 15px; margin: 15px 0; border-radius: 10px; }
+        .alert-success { background-color: #d4edda; color: #155724; border-left: 5px solid #28a745; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Gestión de Profesores</h1>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-success">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <a href="{{ url_for('crear') }}" class="btn btn-primary">Agregar Nuevo Profesor</a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>DNI</th>
+                    <th>Email</th>
+                    <th>Telefono</th>
+                    <th>Especialidad</th>
+                    <th>Titulo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for profesor in profesores %}
+                <tr>
+                    <td>{{ profesor.profesor_id }}</td>
+                    <td>{{ profesor.nombre }}</td>
+                    <td>{{ profesor.apellido }}</td>
+                    <td>{{ profesor.dni }}</td>
+                    <td>{{ profesor.email }}</td>
+                    <td>{{ profesor.telefono }}</td>
+                    <td>{{ profesor.especialidad }}</td>
+                    <td>{{ profesor.titulo_academico }}</td>
+                    <td>
+                        <a href="{{ url_for('editar', id=profesor.profesor_id) }}" class="btn btn-edit">Editar</a>
+                        <a href="{{ url_for('eliminar', id=profesor.profesor_id) }}" class="btn btn-delete" onclick="return confirm('¿Estás seguro de eliminar este profesor?')">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
