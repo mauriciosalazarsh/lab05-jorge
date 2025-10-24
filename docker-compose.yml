@@ -5,8 +5,8 @@ services:
     image: mysql:8.0
     container_name: mysql_db
     environment:
-      MYSQL_ROOT_PASSWORD: root123
-      MYSQL_DATABASE: universidad
+      MYSQL_ROOT_PASSWORD: admint123
+      MYSQL_DATABASE: lab05
     ports:
       - "3306:3306"
     volumes:
@@ -26,8 +26,8 @@ services:
     environment:
       DB_HOST: mysql
       DB_USER: root
-      DB_PASSWORD: root123
-      DB_NAME: universidad
+      DB_PASSWORD: admint123
+      DB_NAME: lab05
     ports:
       - "5000:5000"
     depends_on:
